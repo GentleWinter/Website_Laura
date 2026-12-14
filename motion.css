@@ -1,0 +1,43 @@
+/* Laura Ribeiro — movimento entre seções (mesmo padrão do site da Vidda, em tom mais sóbrio).
+   Tudo que esconde conteúdo depende da classe .motion no <html>, que só existe quando
+   motion.js roda e a pessoa não pediu movimento reduzido. Sem JS, o site aparece inteiro. */
+:root { --ease-out:cubic-bezier(.16,1,.3,1); --ease-soft:cubic-bezier(.2,.8,.2,1); }
+
+/* Barra de progresso de leitura */
+.scroll-progress { position:fixed; inset:0 0 auto; z-index:60; height:2px; background:var(--coral); transform:scaleX(var(--progress,0)); transform-origin:0 50%; pointer-events:none; }
+
+/* Hero: fica oculto só até o script marcar os itens (evita piscar), depois entra em sequência */
+.motion .hero-copy:not(.motion-ready) { visibility:hidden; }
+.motion section.hero-copy { overflow:hidden; }
+.motion [data-hero-item] { opacity:0; transform:translateY(18px); transition:opacity .8s var(--ease-out),transform .8s var(--ease-out); transition-delay:calc(var(--hi,0) * 110ms + 60ms); }
+.motion .is-loaded [data-hero-item] { opacity:1; transform:none; }
+
+/* Títulos palavra por palavra */
+.split-word { display:inline-block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; vertical-align:top; }
+.split-word > span { display:inline-block; }
+.motion .split-word > span { transform:translateY(108%); transition:transform .8s var(--ease-out); transition-delay:calc(var(--w,0) * 34ms + var(--d,0ms)); }
+.motion [data-split].is-in .split-word > span { transform:none; }
+
+/* Revelação ao rolar */
+.motion [data-reveal] { opacity:0; transition:opacity .7s var(--ease-out),transform .8s var(--ease-out),clip-path 1s var(--ease-out); transition-delay:calc(var(--i,0) * 70ms); }
+.motion [data-reveal="up"] { transform:translateY(20px); }
+.motion [data-reveal="fade"] { transform:none; }
+.motion [data-reveal="clip"] { opacity:1; clip-path:inset(12% 10% 12% 10%); }
+.motion [data-reveal].is-in { opacity:1; transform:none; }
+.motion [data-reveal="clip"].is-in { clip-path:inset(0 0 0 0); }
+
+/* Traço que se desenha antes dos rótulos de seção */
+.motion [data-reveal].eyebrow-line::before,.motion [data-reveal].kicker-line::before { transform:scaleX(0); }
+.eyebrow-line,.kicker-line { display:flex; align-items:center; gap:.7rem; }
+.eyebrow-line::before,.kicker-line::before { content:""; flex:none; width:24px; height:1px; background:currentColor; transform-origin:0 50%; transition:transform .9s var(--ease-out) .15s; }
+.literary-copy .kicker-line,.contact-copy .kicker-line { justify-content:center; }
+
+/* Botões: brilho discreto ao passar o mouse */
+.button { position:relative; overflow:hidden; isolation:isolate; }
+.button::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 30%,rgba(186,108,80,.16) 50%,transparent 70%); transform:translateX(-120%); transition:transform .8s var(--ease-soft); }
+.button:hover::after { transform:translateX(120%); }
+
+@media (prefers-reduced-motion:reduce) {
+  .scroll-progress { display:none; }
+  .button::after { display:none; }
+}
